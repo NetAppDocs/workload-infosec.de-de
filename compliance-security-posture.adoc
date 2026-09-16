@@ -1,0 +1,18 @@
+---
+sidebar: sidebar 
+permalink: compliance-security-posture.html 
+keywords: compliance, security posture, SOC 2, HIPAA, FSx for ONTAP, AWS Well-Architected, AWS security features 
+summary: NetApp Workload Factory wurde mit Compliance und Sicherheit als zentrale Prioritäten entwickelt. 
+---
+= Compliance und Sicherheitsstatus für NetApp Workload Factory
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Workload Factory wurde mit Compliance und Sicherheit als zentrale Prioritäten entwickelt. Alle Workloads in Workload Factory laufen auf Amazon FSx for NetApp ONTAP. Zusätzlich zu link:https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/security.html["AWS Sicherheitsfunktionen"^] verfügt NetApp Workload Factory über link:https://trust.netapp.com/["SOC2 Typ 1, SOC2 Typ 2 und HIPAA-Konformität"^].
+
+Amazon FSx for NetApp ONTAP for NetApp Workload Factory ist eine link:https://aws.amazon.com/solutions/guidance/deploying-enterprise-apps-with-netapp-bluexp-workload-factory-for-aws-and-amazon-fsx-for-netapp-ontap/["AWS Lösung für die Bereitstellung von Unternehmensanwendungen"^] Lösung und folgt den AWS Well-Architected Best Practices.

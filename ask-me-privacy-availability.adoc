@@ -1,0 +1,39 @@
+---
+sidebar: sidebar 
+permalink: ask-me-privacy-availability.html 
+keywords: Ask Me privacy, data handling, ephemeral storage, availability, multi-model fallback, audit logging, knowledge base content, feedback data, isolation controls 
+summary: In NetApp Workload Factory begrenzen die Ask Me Datenschutzfunktionen die Datenexposition, halten die Sitzungsverarbeitung isoliert und wahren die Datenschutzgrenzen für Benutzerinteraktionen. 
+---
+= Datenschutz und Verfügbarkeit für NetApp Workload Factory
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+In NetApp Workload Factory beschränken die Datenschutzkontrollen von Ask Me die Datenexponierung, halten die Sitzungsverarbeitung isoliert und wahren die Datenschutzgrenzen bei Benutzerinteraktionen. Ihre Eingaben werden von einem verwalteten KI-Dienst verarbeitet, der sie nicht zum Trainieren oder zur Verbesserung von Basismodellen verwendet. Abgerufene Betriebsdaten verbleiben für die Dauer der Sitzung im flüchtigen Arbeitsspeicher und werden weder gespeichert noch weitergegeben. Eine Multi-Model-Fallback-Kette über mehrere Cloud-Regionen hinweg unterstützt die Verfügbarkeit, wenn das primäre Modell gedrosselt oder nicht verfügbar ist, wobei dieselben Sicherheitskontrollen auch für die Fallback-Modelle gelten.
+
+
+
+[[data-handling-and-privacy]]
+== Datenverarbeitung und Datenschutz
+
+* Benutzerdaten in Eingabeaufforderungen: werden von einem verwalteten KI-Dienst verarbeitet, der Ihre Eingaben nicht zum Trainieren oder Verbessern von Basismodellen verwendet.
+* Inhalte der Wissensdatenbank: ausschließlich kuratierte, veröffentlichte NetApp Dokumentation; Ihre Daten sind nicht enthalten.
+* Betriebsdaten: werden nur abgerufen, wenn ein Benutzer seine eigenen Ressourcen abfragt; werden für die Dauer der Sitzung in einem temporären Speicher im Arbeitsspeicher gehalten und nicht persistent gespeichert oder weitergegeben.
+* Audit Protokollierung: Abfragemetadaten (anonymisierte Benutzer-ID, Zeitstempel, Dauer) werden protokolliert, wobei sensible Felder entfernt werden.
+* Feedbackdaten: werden separat gespeichert und mit einer Abfrage-ID verknüpft, jedoch nicht mit personenbezogenen Daten über die anonymisierte Benutzer-ID hinaus.
+
+
+
+
+[[availability-and-isolation-controls]]
+== Verfügbarkeits- und Isolationskontrollen
+
+Ask Me verwendet eine Multi-Modell-Fallback-Kette über mehrere Cloud-Regionen.
+
+Wenn das primäre Modell gedrosselt wird oder nicht verfügbar ist, kann das System auf alternative Modelle ausweichen.
+
+Alle Modelle unterliegen denselben Sicherheitskontrollen, der gleichen Systemhärtung und den gleichen Isolationsgarantien.

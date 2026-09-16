@@ -1,0 +1,99 @@
+---
+sidebar: sidebar 
+permalink: onboarding-security-workflow.html 
+keywords: onboarding, security workflow, IAM role, external ID, permission scoping, connectivity setup, AI diagnostics, Lambda link, trust configuration 
+summary: Das Onboarding bei NetApp Workload Factory stellt einen sicheren Zugriff auf Ihre AWS-Umgebung her, bevor Sie das Produkt nutzen. 
+---
+= NetApp Workload Factory Onboarding-Sicherheitsworkflow
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Das Onboarding bei NetApp Workload Factory stellt einen sicheren Zugriff auf Ihre AWS-Umgebung her, bevor Sie das Produkt nutzen. Der Prozess kombiniert die AWS-Trust-Konfiguration, die Festlegung des Berechtigungsumfangs, die Einrichtung der Konnektivität, die Überprüfung der Observierbarkeit und optional die Aktivierung von KI-Diagnosefunktionen.
+
+
+
+[[step-1-decide-your-onboarding-posture]]
+== Schritt 1: Die Onboarding-Strategie festlegen
+
+* AWS-Konten und Umgebungsgrenzen identifizieren (zum Beispiel Trennung zwischen Produktions- und Nicht-Produktionsumgebungen).
+* Erforderliche Arbeitsabläufe identifizieren (Read-only Discovery vs Bereitstellung vs ONTAP-native Vorgänge).
+* Ob VPC-Ausführungskomponenten (zum Beispiel Lambda Link) bereitgestellt werden, hängt von den Anforderungen des Workflows ab.
+* Es kann festgelegt werden, ob die KI Diagnose aktiviert wird (standardmäßig aktiviert).
+
+
+.Verwandte Informationen
+* link:credential-types.html["Anmeldeinformationstypen"]
+* link:lambda-link-overview.html["Lambda Link Übersicht"]
+* link:ai-controls-overview.html["Übersicht der KI-Steuerungen"]
+
+
+
+
+[[step-2-establish-aws-trust-and-access]]
+== Schritt 2: AWS-Vertrauensstellung und Zugriff herstellen
+
+. Eine IAM-Rolle in Ihrem AWS-Konto bereitstellen.
+. Gate-Rollenübernahme mithilfe einer externen ID in der Vertrauensrichtlinie.
+. Die Rollen-ARN und die externe ID in Workload Factory registrieren.
+
+
+.Verwandte Informationen
+link:aws-account-integration.html["AWS Konto-Integration"]
+
+
+
+[[step-3-apply-least-privilege-permissions]]
+== Schritt 3: Berechtigungen nach dem Prinzip der minimalen Rechtevergabe anwenden
+
+. Wählen Sie die minimale Berechtigungsstufe aus, die Ihre gewünschten Workflows unterstützt.
+. Es wird validiert, dass sitzungsbezogene Richtlinien pro Anfrage die Aktionen auf die jeweils durchgeführte Operation beschränken.
+
+
+.Verwandte Informationen
+link:least-privilege-permissions.html["Berechtigungsstufen mit minimalen Rechten für NetApp Workload Factory"].
+
+
+
+[[step-4-configure-connectivity-and-vpc-boundaries-as-needed]]
+== Schritt 4: Konnektivität und VPC-Grenzen konfigurieren (falls erforderlich)
+
+. Erforderliche Netzwerkpfade zu den AWS-Endpunkten validieren.
+. Wenn ONTAP-native Operationen benötigt werden, sollte die entsprechende Ausführungsoption in Ihrer VPC bereitgestellt und validiert werden.
+
+
+.Verwandte Informationen
+* link:connectivity-trust-paths.html["Konnektivitäts- und Vertrauenspfade für NetApp Workload Factory"]
+* link:ontap-execution-options.html["ONTAP Ausführungsoptionen für NetApp Workload Factory"]
+
+
+
+
+[[step-5-verify-observability]]
+== Schritt 5: Überprüfung der Beobachtbarkeit
+
+. Es wird bestätigt, dass Metriken und Telemetriedaten wie erwartet erfasst und gespeichert werden.
+. Es sollte sichergestellt sein, dass auf die erforderlichen Betriebsdaten für die Fehlersuche und Untersuchungen zugegriffen werden kann.
+
+
+.Verwandte Informationen
+* link:observability-overview.html["Überblick über die Observability für NetApp Workload Factory"]
+* link:metrics-telemetry.html["Metriken und Telemetrie für NetApp Workload Factory"]
+
+
+
+
+[[step-6-enable-ai-diagnostics-optional]]
+== Schritt 6: KI Diagnose (optional)
+
+KI Diagnose ist standardmäßig aktiviert. Bei Aktivierung ist zu prüfen, ob die Voraussetzungen erfüllt sind und die Berechtigungen auf das erforderliche Minimum beschränkt werden.
+
+.Verwandte Informationen
+* link:amazon-bedrock-opt-in.html["Bedrock-Opt-in für NetApp Workload Factory AI-Diagnose"]
+* link:ai-tool-boundaries.html["KI-Tool-Grenzen für NetApp Workload Factory"]
+

@@ -1,0 +1,339 @@
+---
+sidebar: sidebar 
+permalink: data-handling-residency.html 
+keywords: data handling, data residency, data retention, configuration and metadata, operational logs, telemetry, KMS encryption, audit records, Redis cache 
+summary: NetApp Workload Factory organisiert die Datenverarbeitung in Kategorien, die beschreiben, welche operativen Daten der Dienst verarbeitet, wie jede Datenklasse in das Sicherheitsmodell passt, wo die Daten gespeichert werden, wie lange sie aufbewahrt werden und ob sie die Kundenumgebung verlässt. 
+---
+= Datenverarbeitung und Datenresidenz für NetApp Workload Factory
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Workload Factory ordnet die Datenverarbeitung in Kategorien, die die vom Dienst verarbeiteten Betriebsdaten beschreiben, wie jede Datenklasse in das Sicherheitsmodell passt, wo die Daten gespeichert werden, wie lange sie aufbewahrt werden und ob sie die Kundenumgebung verlassen. Zu den primären Datenklassen gehören Konfigurations- und Metadaten, Betriebsprotokolle und -ereignisse sowie Telemetrie. Aufbewahrte Daten können FSx for ONTAP Konfigurations-Snapshots, Anmeldeinformationsreferenzen, Daten zur KI-Nutzung und zu Kosten, Audit-Datensätze und kurzlebige Antwort-Caches umfassen. Speicher- und Verarbeitungsorte variieren je nach Datentyp: Einige Informationen verbleiben im AWS-Kundenkonto, während andere Betriebsdaten im NetApp Konto gespeichert werden.
+
+
+
+[[data-classes-handled-by-workload-factory]]
+== Datenklassen, die von der Workload Factory verarbeitet werden
+
+Workload Factory verarbeitet die folgenden Datenklassen:
+
+* Konfiguration und Metadaten
+* Betriebsprotokolle und Ereignisse
+* Telemetrie
+
+
+
+
+[[data-classes-retained-by-workload-factory]]
+== Von der Workload Factory beibehaltene Datenklassen
+
+Workload Factory speichert folgende Daten:
+
+* FSx Konfigurationssnapshots (werden bei jedem Scan aktualisiert)
+* ONTAP Anmeldeinformationen oder Anmeldeinformationen, die mit KMS-Envelope-Verschlüsselung verschlüsselt wurden (abhängig vom gewählten Anmeldeinformationsmodus)
+* EDA-Metriken
+* CloudFormation templates (7-Tage `Expires` Header)
+* KI-Nutzungs- und Kostendaten
+* Prüfprotokolle
+* Redis Caches (FSx-Antworten) mit einer TTL von 20 Minuten
+
+
+
+
+[[where-information-is-kept]]
+== Wo Informationen aufbewahrt werden
+
+
+
+[[aws-account]]
+=== AWS-Konto
+
+* ONTAP Administratorpasswörter werden in Ihrem AWS Secrets Manager gespeichert.
+* Amazon Bedrock verarbeitet KI-Inferenz (EMS-Analyse) unter Verwendung Ihres Inferenzprofil-ARN über eine von STS angenommene Rolle innerhalb Ihres AWS-Kontos.
+
+
+
+
+[[netapp-account]]
+=== NetApp-Konto
+
+* FSx Konfigurationen, Lastverteilungspläne, ARP Konfigurationen und KI-Nutzungslimits
+* Temporäre AWS STS-Anmeldeinformationen (in Redis zwischengespeichert), Antwortcaches, Sperren und Bereitstellungsstatus
+* CloudFormation/Terraform-Vorlagen, WAD-Konfigurationsdeskriptoren und komprimierte Berichte
+* KI-Nutzungsmessung und Leistungskennzahlen des Collectors
+* EDA aggregierte Metriken
+* Aktionsprotokolle
+* OpenTelemetry-Spuren
+
+
+
+
+[[region-considerations]]
+=== Regionale Überlegungen
+
+* Gespeichert in Regionen, in denen der Amazon Bedrock Service verfügbar ist.
+* NetApp internal arbeitet in  `us-east-1` und  `us-west-2`.
+
+
+
+
+[[how-long-information-is-kept]]
+== Wie lange Informationen aufbewahrt werden
+
+Dieser Abschnitt fasst die Aufbewahrungskategorien zusammen. Detaillierte Werte und das Verhalten der Aufbewahrungsrichtlinien sind auf den verlinkten Seiten zu finden.
+
+* Aufbewahrung von Anmeldeinformationen und temporären AWS STS-Anmeldeinformationen: link:credential-retention.html["Aufbewahrung von Anmeldeinformationen für NetApp Workload Factory"]
+* Speicherung von Betriebskennzahlen und Telemetriedaten: link:metrics-telemetry.html["Metriken- und Telemetrie-Referenz für NetApp Workload Factory"]
+* Aufbewahrung von Prüfprotokollen: unterliegt der NetApp Console Aufbewahrungsrichtlinie (nicht von Workload Factory gesteuert)
+
+
+
+
+[[what-information-leaves-the-vpc]]
+== Welche Informationen verlassen die VPC
+
+Dieser Abschnitt fasst die Kategorien ausgehender Daten zusammen. Einzelheiten zu Protokoll- und Funktionsebene sind auf den verlinkten Seiten verfügbar.
+
+
+
+[[management-plane-traffic-to-the-workload-factory-service]]
+=== Management-Plane-Datenverkehr zum Workload Factory Service
+
+Für Managementvorgänge fließen FSx-Konfiguration, Volume-Metadaten, Ressourcenkennungen und Betriebsbefehle über HTTPS zur Workload Factory Serviceebene.
+
+
+
+[[audit-records-to-the-netapp-console-audit-service]]
+=== Prüfprotokolle an den NetApp Console Audit Service
+
+Jeder überwachte Vorgang sendet die folgenden Informationen:
+
+* `accountId`
+* `actionName`
+* `status`
+* `resourceId`
+* `userId`
+* `requestData`
+* `responseData`
+* `timestamps`
+* `IP address`
+* `workspaceId`
+
+
+
+
+[[ai-analysis-traffic]]
+=== KI-Analyse-Datenverkehr
+
+FSx for ONTAP Emergency Management System (EMS)-Ereignisse, Latenzdaten und Fehlerprotokolle, die für KI-Diagnose eingereicht werden, gelangen über Ihr AWS-Konto mithilfe Ihres konfigurierten Inferenzprofils zu Amazon Bedrock, sodass dieser Datenverkehr innerhalb Ihrer Umgebung bleibt und nicht NetApp-Systeme erreicht.
+
+Weitere Informationen zum Datenverkehr im Zusammenhang mit KI-Analysen sind verfügbar unter:
+
+* link:ai-controls-overview.html["Übersicht der KI-Steuerung für NetApp Workload Factory"]
+* link:amazon-bedrock-opt-in.html["Bedrock-Opt-in für NetApp Workload Factory AI-Diagnose"]
+* link:ai-tool-boundaries.html["KI-Tool-Grenzen für NetApp Workload Factory"]
+
+
+
+
+[[aws-service-api-traffic]]
+=== AWS Service-API-Verkehr
+
+Siehe link:connectivity-trust-paths.html["Konnektivitäts- und Vertrauenspfade für NetApp Workload Factory"].
+
+
+
+[[telemetry-and-metrics-collection]]
+=== Telemetrie und Metrikenerfassung
+
+Siehe link:metrics-telemetry.html["Metriken und Telemetrie-Referenz"].
+
+
+
+[[configuration-and-metadata-collection-scope]]
+== Konfigurations- und Metadatenerfassungsbereich
+
+
+
+[[file-system-level]]
+=== Dateisystemebene
+
+* Dateisystemkonfiguration (Bereitstellungstyp Gen1/Gen2, Durchsatzkapazität, Speicherkapazität, Speichertyp)
+* Bevorzugtes Subnetz, Sicherheitsgruppen, VPC Konfiguration
+* KMS-Verschlüsselungsschlüssel-Metadaten
+* Dateisystem-Tags
+* Lebenszyklusstatus des Dateisystems
+* Einstellungen für das Wartungsfenster
+
+
+
+
+[[volume-level-comprehensive]]
+=== Volume-Level (umfassend)
+
+* Identität und Status: Volume-Name, UUID, Typ (rw/dp/ls), Stil (FlexVol/FlexGroup), Status (online/offline/eingeschränkt), Erstellungszeit
+* Kapazität: Gesamtgröße, belegt, verfügbar, physisch belegt, prozentual belegt, SSD-Footprint, Capacity-Pool-Footprint, inaktive Datenbytes/Prozent
+* Tiering: Richtlinie (alle/automatisch/keine/nur Snapshot), Mindestkühltage
+* QoS: zugewiesener QoS-Richtlinienname
+* NAS-Konfiguration: Verbindungspfad, Exportrichtlinienzuweisung, UNIX-Berechtigungen, Sicherheitsstil (unix/ntfs/mixed)
+* Snapshots: Snapshot-Reservegröße/Prozent/genutzt, Einstellungen für automatisches Löschen
+* Dateneffizienz: Komprimierungstyp/-status, Deduplizierung, Verdichtung, Speicherplatzeinsparungen
+* Automatische Größenanpassung: Modus (Vergrößern/Vergrößern-Verkleinern/Aus), minimale/maximale Größe, Schwellenwerte für Vergrößern/Verkleinern
+* SnapLock: Typ (compliance/enterprise/non_snaplock), Aufbewahrungsfristen (min/max/Standard), Autocommit-Periode
+* Klon: übergeordnetes Volume/Snapshot/Speicher-VM, ist FlexClone, Aufteilungsstatus
+* Inodes/Dateien: maximal möglich, maximal konfiguriert, verwendet
+* Verschlüsselung: aktiviert/deaktiviert Status
+* Zugriffszeit: atime-Aktualisierung aktiviert/deaktiviert und Aktualisierungszeitraum
+* SnapMirror: Schutzstatus, Zieltypen (Cloud/ONTAP)
+* FlexGroup Neuausrichtung: Ungleichgewicht in Prozent, maximaler Schwellenwert
+* Volumenbewegung: Zielaggregat, Bewegungszustand
+* FlexCache Endpunkttyp: keiner/Cache/Ursprung
+* Tags: ONTAP-Level Volume-Tags
+
+
+
+
+[[snapshot-data]]
+=== Momentaufnahmedaten
+
+* Snapshot Name, UUID, Erstellungszeit, Ablaufzeit
+* Größe in Bytes
+* SnapMirror Etikett
+* SnapLock Ablauf- und Sperrstatus
+* Status (gültig/ungültig/teilweise)
+* Nutzerkommentare
+* Snapshot-Richtlinien: Name, Aktivierungsstatus, geplante Kopien (Anzahl, Aufbewahrungszeitraum, Zeitplanname, Präfix, SnapMirror label)
+
+
+
+
+[[export-policies]]
+=== Export-Richtlinien
+
+* Richtlinienname, ID, zugehörige Storage-VM
+* Regeln: Protokollliste (NFS/CIFS/FlexCache), Client-Match-Muster, Regeln für Nur-Lesen, Regeln für lesen/schreiben, Superuser-Regeln, Regelindex/Priorität
+* SUID, Geräteerstellung, chown-Modus, anonyme Benutzerzuordnung, NTFS-UNIX-Sicherheitseinstellungen
+
+
+
+
+[[s3-access-points]]
+=== S3 Access Points
+
+* Lebenszyklusstatus (verfügbar/erstellung/löschung/fehlgeschlagen/falsch konfiguriert)
+* Erstellungszeitpunkt, ARN, Alias, Name
+* Dateibesitzer, Benutzer und Typ (UNIX/WINDOWS)
+* Netzwerkkonfiguration (Internet- vs VPC-Zugriff, VPC-ID)
+* AWS-Tags
+* Metadaten-Scan-Aktivierung, Journaling-Aktivierung, CloudTrail ARN
+
+
+
+
+[[anti-ransomware-protection-arp]]
+=== Anti-Ransomware-Schutz (ARP)
+
+Workload Factory erfasst sowohl den Konfigurationsstatus als auch Ereignisdetails:
+
+* Status pro Volume (aktiviert/deaktiviert/dry_run/pausiert)
+* Angriffswahrscheinlichkeit (keine/niedrig/mittel/hoch)
+* Angriffsberichte mit Zeitstempeln
+* Erkennungsparameter: Schwellenwerte für Dateierweiterungen, Anstieg der Umbenennungsrate (%), Anstieg der Entropierate (%), Anstieg der Datei-Erstellungs-/Löschrate (%)
+* Verdächtige Dateien: Dateipfad, Dateiname, Dateiformat, verdächtiger Zeitpunkt, zugehöriges Volume
+
+
+
+
+[[replication-snapmirror]]
+=== Replikation / SnapMirror
+
+* Beziehungs-UUID, Status, Gesundheitszustand
+* Quelle und Ziel (Storage-VM, Pfad, Cluster)
+* Statistiken (übertragene Bytes, Dauer, Endzeit, Status)
+* Richtlinie (Name, Typ: asynchron/synchron/kontinuierlich)
+* Drosselungseinstellung
+* Verzögerungszeit
+* Unhealthy-Gründe (Nachricht und Code)
+* Aktuelle Übertragungsfehler
+
+
+
+
+[[igroups]]
+=== iGroups
+
+* Name, UUID, Protokoll (FCP/iSCSI/gemischt), Betriebssystemtyp
+* Initiatoren (IQN/WWPN), Verbindungsstatus, Zeitpunkt des letzten Kontakts
+* LUN-Zuordnungen (logische Einheitennummer, LUN-Details)
+
+
+
+
+[[luns]]
+=== LUNs
+
+* Name, UUID, Seriennummer, Betriebssystemtyp, Aktivierungsstatus
+* Größe, belegter Speicherplatz, Thin Provisioning-Einstellungen
+* Speicherort (Volume, Knoten, logischer Einheitenpfad)
+* Einstellung für automatisches Löschen
+* Containerstatus, zugeordneter Status, schreibgeschützter Status
+* QoS Richtlinie
+* Leistungskennzahlen (IOPS, Latenz, Durchsatz pro lesen/schreiben/gesamt)
+* Mitgliedschaft in der Konsistenzgruppe
+
+
+
+
+[[flexcache]]
+=== FlexCache
+
+* Ursprungsvolume/Speicher-VM/Cluster, Cache-Größe, Pfad
+* Writeback aktiviert, DR Cache-Status
+* Konfiguration zur relativen Größenbestimmung
+* Verzeichnispfade vorbelegen
+* Verbindungsstatus zwischen Cache und Ursprung
+
+
+
+
+[[storage-vm-level]]
+=== Storage VM-Ebene
+
+* Name, UUID, Status (läuft/stoppt), Subtyp
+* Aktivierte/zugelassene Protokolle (NFS, CIFS, iSCSI, FCP, NVMe, S3)
+* DNS-Server und Domänen
+* Konfiguration des Name-Service-Switch (passwd, group, hosts usw.)
+* IP-Schnittstellen (Name, IP-Adresse, Services)
+* Zugewiesene Aggregate
+* Standardmäßiger Volume-Status für Anti-Ransomware
+* Einstellungen zur Speicherplatzüberwachung
+* Peer-Beziehungen (Anwendungen, Status, Remote-Cluster/Speicher-VM)
+
+
+
+
+[[aggregate-storage-level]]
+=== Aggregat-/Speicherebene
+
+* Aggregatname, UUID, Status, RAID Status
+* Blockspeicher: Anzahl der Festplatten, RAID-Größe, verfügbarer/belegter/gesamter Speicherplatz, physisch genutzter Speicherplatz
+* Cloud-Speicher verwendet
+* Effizienz: Verhältnis, logisch verwendet, Einsparungen
+* Verschlüsselung, Spiegelung, SnapLock Einstellungen
+* Leistungskennzahlen (IOPS, Latenz, Durchsatz)
+
+
+
+
+[[utilization-metrics-eda]]
+=== Nutzungsmetriken (EDA)
+
+* Erfassungsintervall: alle 12 Stunden für Kapazität/Durchsatz; alle 20 Minuten für Latenz
+* Granularität: normalisiert auf ca. 60 Datenpunkte pro Zeitbereich
+* Details zur Aufbewahrung und Speicherung: link:metrics-telemetry.html["Metriken und Telemetrie Referenz"]
+

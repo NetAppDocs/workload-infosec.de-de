@@ -1,0 +1,26 @@
+---
+sidebar: sidebar 
+permalink: lambda-link-lifecycle.html 
+keywords: Lambda link lifecycle, deployment, health monitoring, image updates, lambda UpdateFunctionCode, CloudFormation, Terraform, removal 
+summary: NetApp Workload Factory verwendet Lambda Link Lifecycle-Steuerungen, um Bereitstellung, Zustandsüberwachung und kontrollierte Image-Updates mit minimalem operativem Aufwand zu verwalten. 
+---
+= Lebenszyklus der Lambda-Verbindung für NetApp Workload Factory
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Workload Factory nutzt Lambda-Link-Lebenszyklussteuerungen, um Bereitstellung, Zustandsüberwachung und kontrollierte Image-Updates mit minimalem Betriebsaufwand zu verwalten. Das Container-Image des Lambda-Links kann aktualisiert werden, um Verbesserungen oder Sicherheitspatches bereitzustellen, ohne den Amazon CloudFormation Stack neu bereitzustellen, unter Verwendung der `lambda:UpdateFunctionCode` Berechtigung. Die Lebenszyklussteuerungen definieren außerdem, wie die Link-Gesundheit überwacht wird und wie der Lambda-Link sowie die zugehörigen Ressourcen entfernt werden, wenn sie nicht mehr benötigt werden.
+
+
+
+[[lifecycle-control-points]]
+== Lebenszyklus-Kontrollpunkte
+
+* Bereitstellung: automatisiert über Amazon CloudFormation oder Terraform Stack-Bereitstellung
+* Überwachung: Systemprüfungen erkennen Verbindungsprobleme; Fehlerzähler verfolgen die Zuverlässigkeit
+* Entfernung: Das Löschen des CloudFormation Stacks entfernt die Lambda-Funktion und die zugehörigen Ressourcen aus Ihrem AWS-Konto.
+

@@ -1,0 +1,43 @@
+---
+sidebar: sidebar 
+permalink: cloudwatch-monitoring-permissions.html 
+keywords: CloudWatch monitoring permissions, monitoring stack, file system metrics, CloudWatch alarms, CloudWatch dashboards, Amazon SNS, event logs, ONTAP credentials, secretsmanager 
+summary: CloudWatch Überwachungsberechtigungen sind in NetApp Workload Factory optional und gelten nur, wenn der separate Überwachungsstack bereitgestellt wird. 
+---
+= Amazon CloudWatch Überwachungsberechtigungen für NetApp Workload Factory
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Amazon CloudWatch-Überwachungsberechtigungen sind in NetApp Workload Factory optional und gelten nur, wenn der separate Überwachungs-Stack bereitgestellt wird. Der Überwachungs-Stack bietet operative Transparenz durch das Sammeln von Dateisystemmetriken, das Veröffentlichen von Ereignisprotokollen, die Verwaltung von CloudWatch-Dashboards und Alarmen sowie das Versenden von Benachrichtigungen über Amazon SNS. Der Stack benötigt außerdem Zugriff, um bei Bedarf ONTAP-Anmeldeinformationen für die Überwachung abzurufen.
+
+
+
+[[required-cloudwatch-monitoring-permissions]]
+== Erforderliche CloudWatch Überwachungsberechtigungen
+
+Für den optionalen Monitoring-Stack sind folgende Berechtigungen erforderlich:
+
+[cols="2,3"]
+|===
+| Berechtigung | Zweck 
+
+
+| fsx:Describe* / fsx:ListTagsForResource | Dateisystemmetriken erfassen 
+
+
+| cloudwatch:PutMetricData / cloudwatch:PutDashboard / cloudwatch:PutMetricAlarm / cloudwatch:DescribeAlarms / cloudwatch:Delete* | Dashboards und Alarme verwalten 
+
+
+| logs:CreateLogGroup / logs:CreateLogStream / logs:PutLogEvents | Ereignisprotokolle veröffentlichen 
+
+
+| sns:Publish | Warnmeldungen senden 
+
+
+| secretsmanager:GetSecretValue | ONTAP Zugangsdaten für die Überwachung abrufen 
+|===

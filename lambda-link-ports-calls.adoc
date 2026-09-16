@@ -1,0 +1,67 @@
+---
+sidebar: sidebar 
+permalink: lambda-link-ports-calls.html 
+keywords: Lambda link ports, outbound connectivity, HTTPS, SSH, ONTAP REST API, port 443, port 22, lambda InvokeFunction, health check 
+summary: NetApp Workload Factory verwendet Lambda-Link-Anforderungen und Portgrenzen, um die erforderliche ausgehende Konnektivität und den IAM-autorisierten Aufruf zu definieren. 
+---
+= Lambda-Link-Ports und Aufrufe für NetApp Workload Factory
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Workload Factory verwendet Lambda-Link-Anfragen und Portgrenzen, um die erforderliche ausgehende Konnektivität und die durch IAM autorisierte Ausführung zu definieren. Der Link unterstützt HTTPS-Anfragen an den ONTAP Management-Endpunkt, schreibgeschützte SSH-Befehle für Diagnose und Integritätsprüfungen. Die gesamte Konnektivität erfolgt ausgehend vom Link innerhalb Ihrer VPC, sodass keine eingehende Konnektivität oder freigelegte Endpunkte erforderlich sind. Workload Factory nutzt die AWS Lambda API mit IAM-basierter Autorisierung, um den Link aufzurufen.
+
+
+
+[[request-types]]
+== Anfragetypen
+
+* HTTPS (ONTAP REST API): Proxys HTTPS-Aufrufe an den ONTAP Management-Endpunkt (Port 443) für Volume-, Storage-VM- und Cluster-Operationen.
+* SSH (ONTAP CLI): Führt schreibgeschützte ONTAP CLI-Befehle auf Port 22 für Diagnose- und Leistungsdaten aus.
+* Gesundheitscheck: Gibt Status und unterstützte Funktionen zurück.
+
+
+
+
+[[outbound-network-boundaries]]
+== Ausgehende Netzwerkgrenzen
+
+[cols="1,1,3,3"]
+|===
+| Richtung | Port | Ziel | Zweck 
+
+
+| Ausgehend | 443 | ONTAP Management-IP (innerhalb Ihrer VPC) | REST API-Operationen 
+
+
+| Ausgehend | 22 | ONTAP Management-IP (innerhalb Ihrer VPC) | SSH CLI-Befehle 
+
+
+| Ausgehend | 443 | AWS Secrets Manager Endpoint (optional) | Abruf von Anmeldeinformationen bei Verwendung von Secrets Manager 
+|===
+Es ist keine eingehende Verbindung erforderlich. Der Link stellt keine Endpunkte bereit. Workload Factory ruft ihn mithilfe der AWS `lambda:InvokeFunction` API auf.
+
+
+
+[[workload-factory-calls-lambda-link]]
+== Workload Factory ruft Lambda Link auf
+
+Workload Factory ruft die Lambda-Verbindung über die AWS Lambda API (`lambda:InvokeFunction` unter Verwendung einer IAM-basierten Autorisierung auf.
+
+Die Aufrufnutzlast enthält:
+
+* Ziel ONTAP Management-Endpunkt (IP/Hostname)
+* Auszuführender Vorgang (REST API-Pfad oder SSH-Befehl)
+* Authentifizierungsinformationen (Inline-Anmeldeinformationen oder eine Secrets Manager ARN-Referenz)
+
+
+
+
+[[related-information]]
+== Verwandte Informationen
+
+Die vollständige Karte der systemübergreifenden Konnektivität befindet sich unter link:connectivity-trust-paths.html["Konnektivitäts- und Vertrauenspfade für NetApp Workload Factory"].

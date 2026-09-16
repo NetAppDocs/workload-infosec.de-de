@@ -1,0 +1,19 @@
+---
+sidebar: sidebar 
+permalink: account-deletion.html 
+keywords: account deletion, data removal, offboarding, file system deletion, credential deletion, link deletion, notification channel deletion, IAM role deletion, Lambda link deletion, CloudWatch monitoring stack deletion 
+summary: Die Kontolöschung ist keine Self-Service-Aktion. Es handelt sich um einen Offboarding-Workflow, der sowohl den Workload Factory Service als auch Ressourcen in Ihrem AWS-Konto umfasst. 
+---
+= NetApp Workload Factory Kontolöschung
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Die Kontolöschung ist keine Selbstbedienungsaktion, sondern ein Offboarding-Workflow, der sowohl den Workload Factory Service als auch Ressourcen in Ihrem AWS-Konto umfasst. Die Bereinigung umfasst das sichere Entfernen aller mit dem Workload Factory Konto, FSx for ONTAP Dateisystemen, Anmeldeinformationen, Verknüpfungen, Benachrichtigungskanälen und zugehörigen IAM, AWS Lambda und Amazon CloudWatch Ressourcen verbundenen Daten. Der Vorgang ist irreversibel.
+
+Wenn Sie Ihr Workload Factory Konto entfernen müssen, müssen Sielink:get-help.adoc["Den NetApp Support kontaktieren."]

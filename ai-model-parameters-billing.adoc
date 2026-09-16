@@ -1,0 +1,53 @@
+---
+sidebar: sidebar 
+permalink: ai-model-parameters-billing.html 
+keywords: AI model parameters, Amazon Bedrock billing, AI usage limits, model configuration, inference profile, Claude model, deterministic parameters, cost visibility, AI governance 
+summary: NetApp Workload Factory definiert die Modellkonfiguration sowie die Nutzungs- und Abrechnungsgrenzen, die für die KI-Governance relevant sind. 
+---
+= KI-Modellparameter und Abrechnung für NetApp Workload Factory
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Workload Factory definiert die Modellkonfiguration sowie die Nutzungs- und Abrechnungsgrenzen für die KI-Governance. Das konfigurierte Modell verwendet deterministische Parameter und gibt strukturiertes JSON zurück, um konsistente Analyseergebnisse zu unterstützen. AWS rechnet die Amazon Bedrock Inferenz über Ihr Konto ab, während Workload Factory die KI-Nutzung verfolgt und monatliche Kostentransparenz pro Konto bietet. Diese Abschnitte beschreiben die Modellparameter und die Grenzen, die für den KI-Verbrauch gelten.
+
+
+
+[[model-and-parameters]]
+== Modell und Parameter
+
+[cols="2,3"]
+|===
+| Parameter | Wert 
+
+
+| Modell | Anthropic Claude (unter Verwendung eines regionsübergreifenden Inferenzprofils) 
+
+
+| Temperatur | 0 (deterministisch, keine Zufälligkeit) 
+
+
+| Maximale Ausgabetokens | 2.048 
+
+
+| Maximale Anzahl an Schlussfolgerungsschritten | 15 pro Analyse 
+
+
+| Ausgabeformat | Strukturiertes JSON (Zusammenfassung, Schweregrad, Ursache, Korrekturmaßnahmen) 
+|===
+
+
+[[billing-and-usage-limits]]
+== Abrechnungs- und Nutzungslimits
+
+* AWS stellt Bedrock Inference Ihrem Konto in Rechnung (Ihr Inference-Profil, Ihre Anmeldeinformationen).
+* Workload Factory verfolgt die KI-Nutzung intern.
+* Workload Factory bietet monatliche Kostentransparenz pro Account.
++
+link:https://docs.netapp.com/us-en/workload-fsx-ontap/track-costs.html["Speicherkosten in NetApp Workload Factory nachverfolgen"^]
+
+

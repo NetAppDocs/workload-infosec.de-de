@@ -1,0 +1,65 @@
+---
+sidebar: sidebar 
+permalink: lambda-link-iam-permissions.html 
+keywords: Lambda link, IAM permissions, execution role, Secrets Manager, ONTAP credentials, VPC networking, lambda InvokeFunction, resource-based policy 
+summary: NetApp Workload Factory verwendet Lambda-Link-Berechtigungsgrenzen, um den für die Lambda-Ausführung und den Workload Factory-Aufruf erforderlichen IAM-Zugriff zu definieren. Diese Berechtigungen sind optional, aber für ONTAP native Vorgänge erforderlich. 
+---
+= Lambda Link IAM-Berechtigungen für NetApp Workload Factory
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Workload Factory verwendet Lambda link permission boundaries, um den für die Lambda-Ausführung und den Workload Factory-Aufruf erforderlichen IAM-Zugriff zu definieren. Diese Berechtigungen sind optional, aber für ONTAP native Operationen erforderlich. Bei der Konfiguration der Secrets Manager-Unterstützung ruft der Link ONTAP-Anmeldeinformationen zur Laufzeit direkt aus Ihrem AWS Secrets Manager ab, und das Passwort wird ausschließlich innerhalb Ihrer VPC übertragen, vom Secrets Manager zur Lambda-Funktion und anschließend zum ONTAP Endpoint.
+
+Informationen zu Anfragepfad und Portanforderungen sind unter link:lambda-link-ports-calls.html["Lambda Link-Ports und -Aufrufe"] zu finden.
+
+
+
+[[lambda-execution-role-permissions]]
+== Berechtigungen der Lambda-Ausführungsrolle
+
+Die Lambda-Ausführungsrolle benötigt beim Bereitstellen eines Links in Ihrer VPC die folgenden Berechtigungen:
+
+[cols="2,3"]
+|===
+| Berechtigung | Zweck 
+
+
+| ec2:CreateNetworkInterface / ec2:DescribeNetworkInterfaces / ec2:DeleteNetworkInterface | Standardmäßige VPC-gebundene Lambda-Netzwerke 
+
+
+| ec2:AssignPrivateIpAddresses / ec2:UnassignPrivateIpAddresses | VPC ENI IP Management 
+
+
+| secretsmanager:GetSecretValue (beschränkt auf FSxSecret*) | ONTAP Anmeldeinformationen abrufen (nur wenn Secrets Manager aktiviert ist) 
+
+
+| CloudWatch Logs (verwaltete Richtlinie) | Lambda-Ausführungsprotokollierung 
+|===
+
+
+[[workload-factory-invocation-permissions]]
+== Berechtigungen zum Aufruf der Workload Factory
+
+Die ressourcenbasierte Richtlinie für Lambda link gewährt dem Serviceprinzipal der Workload Factory die folgenden Berechtigungen:
+
+[cols="2,3"]
+|===
+| Berechtigung | Zweck 
+
+
+| lambda:InvokeFunction | Die Lambda-Funktion ausführen 
+
+
+| lambda:GetFunction | Gesundheits- und Statusprüfungen 
+
+
+| lambda:UpdateFunctionCode | Versionsaktualisierungen (Image-Updates) 
+
+
+| lambda:GetFunctionConfiguration | Konfigurationsprüfung 
+|===

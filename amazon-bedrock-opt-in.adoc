@@ -1,0 +1,65 @@
+---
+sidebar: sidebar 
+permalink: amazon-bedrock-opt-in.html 
+keywords: Amazon Bedrock, AI diagnostics, opt-in, inference profile, IAM permissions, Lambda link, SSH 
+summary: NetApp Workload Factory KI-Diagnose verwendet Amazon Bedrock zur Analyse von Ereignissen, und die Funktion ist standardmäßig aktiviert. 
+---
+= Amazon Bedrock Opt-in für NetApp Workload Factory AI-Diagnose
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Workload Factory KI-Diagnose verwendet Amazon Bedrock zur Analyse von Ereignissen, und die Funktion ist standardmäßig aktiviert. Bevor Workload Factory das ausgewählte Bedrock-Modell aufrufen und Diagnosedaten erfassen kann, müssen IAM-Berechtigungen, ein Inferenzprofil und eine verbundene Lambda-Verbindung mit SSH-Fähigkeit konfiguriert werden. Fehlt eine dieser Komponenten oder wird die Bedrock-Konfiguration entfernt, ist die KI-Diagnose nicht verfügbar.
+
+KI-Diagnose ist standardmäßig aktiviert.
+
+
+
+[[before-you-begin]]
+== Bevor Sie beginnen
+
+* Ihr Konto muss ein AWS Bedrock Inferenzprofil enthalten.
+* Eine verbundene Lambda-Verbindung mit SSH-Funktionalität für die Erfassung von Diagnosedaten ist vorhanden.
+
+
+
+
+[[steps]]
+== Schritte
+
+. Bedrock-Berechtigungen in Ihrer IAM-Rolle gewähren:
++
+** `bedrock:InvokeModel`
+** `bedrock:InvokeModelWithResponseStream`
+** `bedrock:ListInferenceProfiles`
+** `bedrock:GetInferenceProfile`
+
+
+. Der ARN des Inferenzprofils wird in den Workload Factory Einstellungen konfiguriert.
+
+
+Falls eine Voraussetzung fehlt, meldet das System die spezifische fehlende Komponente und die KI-Funktionen bleiben inaktiv.
+
+
+
+[[disable-ai-diagnostics]]
+== KI-Diagnose deaktivieren
+
+KI Diagnose deaktivieren:
+
+* Die Bedrock-Berechtigungen aus Ihrer IAM-Rolle entfernen oder
+* Die Bedrock Konfiguration in den Workload Factory Einstellungen löschen.
+
+
+KI-Diagnose ist sofort nicht mehr verfügbar und es findet keine weitere Datenverarbeitung statt.
+
+
+
+[[region-and-cross-region-inference-profiles]]
+== Regionale und regionsübergreifende Inferenzprofile
+
+Die Bedrock-Inferenz wird in der AWS-Region ausgeführt, die in Ihrem Inferenzprofil angegeben ist. Bei Verwendung eines regionsübergreifenden Inferenzprofils kann AWS die Anfrage gemäß dem Standardverhalten von AWS Bedrock an eine beliebige Region in der Profilkonfiguration weiterleiten. Daten verlassen die AWS-Infrastruktur nicht.

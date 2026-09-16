@@ -1,0 +1,57 @@
+---
+sidebar: sidebar 
+permalink: shared-responsibility-boundaries.html 
+keywords: shared responsibility, NetApp responsibilities, AWS responsibilities, customer responsibilities, IAM roles, VPC controls, credential governance, encryption, evidence to capture 
+summary: 'Die Sicherheitsverantwortung für NetApp Workload Factory wird zwischen NetApp (SaaS-Betrieb), AWS (Cloud-Infrastruktur und Managed Services) und Ihnen (Kundenkonfiguration) aufgeteilt.' 
+---
+= Gemeinsame Verantwortungsgrenzen für NetApp Workload Factory
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Die Sicherheitsverantwortung der NetApp Workload Factory ist zwischen NetApp (SaaS-Betrieb), AWS (Cloud-Infrastruktur und Managed Services) und Ihnen (Kundenkonfiguration) aufgeteilt. Das Verständnis darüber, wo die Verantwortung der einzelnen Parteien beginnt und endet, unterstützt eine korrekte Konfiguration Ihrer AWS-Umgebung und hilft, Sicherheitslücken zu vermeiden. Diese Abgrenzungen verdeutlichen, was NetApp betreibt, was AWS absichert und was von Ihnen selbst konfiguriert und gewartet werden muss.
+
+
+
+[[netapp-responsibilities-service-side]]
+== NetApp Verantwortlichkeiten (Service-Seite)
+
+NetApp ist für den Betrieb und die Sicherheit der Workload Factory SaaS Plattform verantwortlich. Dies umfasst die service-seitige Verwaltung gespeicherter Konfigurationsreferenzen und Betriebsdaten.
+
+
+
+[[aws-responsibilities-cloud-platform]]
+== AWS Verantwortlichkeiten (Cloud-Plattform)
+
+AWS ist verantwortlich für die Sicherheit der Cloud-Infrastruktur und der verwalteten Dienste, die von Ihrer Bereitstellung und Ihren Workflows verwendet werden (z. B. IAM/STS, FSx für ONTAP, CloudWatch, KMS, Secrets Manager, CloudFormation, Lambda und Netzwerkprimitive).
+
+
+
+[[customer-responsibilities-your-configuration]]
+== Kundenverantwortlichkeiten (Ihre Konfiguration)
+
+Sie sind verantwortlich für:
+
+* AWS IAM Rollen, Vertrauensrichtlinien und Berechtigungen nach dem Prinzip der minimalen Berechtigungen
+* VPC-Steuerung (Subnetze, Sicherheitsgruppen, Routing, Endpunkte und Egress)
+* Verwaltung von Anmeldeinformationen (einschließlich ONTAP Anmeldeinformationen, falls dies für Ihre Workflows erforderlich ist)
+* Entscheidungen zur Verschlüsselung und Schlüsselverwaltung (z. B. optionale vom Kunden verwaltete KMS-Schlüssel für FSx für ONTAP)
+* Überwachung, Alarmierung, Aufbewahrungsrichtlinien und Prozesse zur Reaktion auf Sicherheitsvorfälle
+
+
+
+
+[[evidence-to-capture]]
+== Zu erfassende Beweise
+
+* IAM-Rollen-Vertrauensbeziehung (einschließlich externer ID-Bedingung)
+* Auswahl der IAM-Berechtigungsstufe und Richtlinienartefakte
+* Entscheidung über die Netzwerkgrenze (nur AWS API vs VPC-Ausführungskomponente wie Lambda-Link)
+* Beobachtbarkeitsentscheidungen und Erwartungen an die Aufbewahrung
+* Entscheidung zur KI-Aktivierung (KI-Diagnose ist standardmäßig aktiviert, sofern nicht explizit deaktiviert)
+

@@ -1,0 +1,79 @@
+---
+indexpage:
+  title: Informationssicherheit für NetApp Workload Factory
+  summary: Workload Factory enthält Richtlinien zu Sicherheit und Datenschutz, einschließlich
+    der Erfassung, Speicherung, Aufbewahrung und des Zugriffs auf Daten. Diese Referenz
+    bietet Informationen zur Architektur, zu Berechtigungen und zur Compliance-Position
+    und unterstützt einen schnelleren, konsistenten Sicherheitsprüfungs- und Onboarding-Prozess.
+  keywords: information security, data protection, NetApp, Workload Factory
+  lead: Workload Factory enthält Richtlinien zu Sicherheit und Datenschutz, einschließlich
+    der Erfassung, Speicherung, Aufbewahrung und des Zugriffs auf Daten. Diese Referenz
+    bietet Informationen zur Architektur, zu Berechtigungen und zur Compliance-Position
+    und unterstützt einen schnelleren, konsistenten Sicherheitsprüfungs- und Onboarding-Prozess.
+  tiles:
+  - title: Los geht's
+    links:
+    - title: Informationen zur Informationssicherheit für NetApp Workload Factory
+      url: "/learn-about-workload-factory-infosec.html"
+    - title: Onboarding-Sicherheitsworkflow
+      url: "/onboarding-security-workflow.html"
+  - title: Sicherheit und Konnektivität
+    links:
+    - title: Sicherheitsmodell im Überblick
+      url: "/security-model.html"
+    - title: Compliance und Sicherheitsstatus
+      url: "/compliance-security-posture.html"
+    - title: Konnektivitäts- und Vertrauenspfade
+      url: "/connectivity-trust-paths.html"
+  - title: Identität, Anmeldeinformationen und das Prinzip der minimalen Berechtigungen
+    links:
+    - title: AWS Credential Flow
+      url: "/aws-credential-flow.html"
+    - title: Anmeldeinformationstypen
+      url: "/credential-types.html"
+    - title: Optionen zur Speicherung von Anmeldeinformationen
+      url: "/credential-storage-options.html"
+    - title: Anforderungen an die minimalen Berechtigungen
+      url: "/least-privilege-permissions.html"
+  - title: Data Governance, Datenschutz und Lebenszyklus
+    links:
+    - title: Datenverarbeitung und Datenresidenz
+      url: "/data-handling-residency.html"
+    - title: Verschlüsselung und Schlüsselverwaltung
+      url: "/encryption-key-management.html"
+  - title: Beobachtbarkeit (Protokolle, Metriken, Telemetrie)
+    links:
+    - title: Überblick über die Beobachtbarkeit
+      url: "/observability-overview.html"
+    - title: Metriken und Telemetrie Referenz
+      url: "/metrics-telemetry.html"
+  - title: Sicherheitskontrollen für generative KI
+    links:
+    - title: Übersicht der KI-Steuerungen
+      url: "/ai-controls-overview.html"
+    - title: Bedrock Opt-in für KI-Diagnose
+      url: "/amazon-bedrock-opt-in.html"
+    - title: Grenzen von KI-Tools
+      url: "/ai-tool-boundaries.html"
+    - title: KI-Modellparameter und Abrechnung
+      url: "/ai-model-parameters-billing.html"
+  - title: ONTAP Operationen und Lambda Verbindung
+    links:
+    - title: Lambda Link Übersicht
+      url: "/lambda-link-overview.html"
+    - title: Lambda Link IAM-Berechtigungen
+      url: "/lambda-link-iam-permissions.html"
+  - title: Wissen und Unterstützung
+    links:
+    - title: Registrieren Sie sich für Support
+      url: "/register-support.html"
+    - title: Hilfe erhalten
+      url: "/get-help.html"
+  - title: Blogs & Community
+    links:
+    - title: NetApp Console
+      url: https://www.netapp.com/console
+    - title: NetApp Data Services
+      url: https://www.netapp.com/data-services/
+    - title: NetApp Community
+      url: https://community.netapp.com/

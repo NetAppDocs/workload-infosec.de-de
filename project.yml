@@ -1,0 +1,100 @@
+---
+settings:
+  name: Information Security for Workload Factory
+  internal:
+    pdf_enabled: true
+  prod:
+    pdf_enabled: true
+    harmony_enabled: false
+  langs: de-de,us-en,es-es,fr-fr,it-it,pt-br,ja-jp,ko-kr,zh-cn,zh-tw
+sidebar:
+  entries:
+  - title: Informationen zur Informationssicherheit für Workload Factory
+    url: "/learn-about-workload-factory-infosec.html"
+  - title: Sicherheitsmodell und Verantwortlichkeiten
+    entries:
+    - title: Sicherheitsmodell im Überblick
+      url: "/security-model.html"
+    - title: Grenzen der gemeinsamen Verantwortung
+      url: "/shared-responsibility-boundaries.html"
+    - title: Onboarding-Sicherheitsworkflow
+      url: "/onboarding-security-workflow.html"
+    - title: Compliance und Sicherheitsstatus
+      url: "/compliance-security-posture.html"
+  - title: Architektur und Konnektivität
+    entries:
+    - title: Konnektivitäts- und Vertrauenspfade
+      url: "/connectivity-trust-paths.html"
+    - title: ONTAP Ausführungsoptionen
+      url: "/ontap-execution-options.html"
+  - title: Identität, Anmeldeinformationen und das Prinzip der minimalen Berechtigungen
+    entries:
+    - title: AWS Konto-Integration
+      url: "/aws-account-integration.html"
+    - title: AWS Credential Flow
+      url: "/aws-credential-flow.html"
+    - title: Aufbewahrung von Anmeldeinformationen
+      url: "/credential-retention.html"
+    - title: Anmeldeinformationstypen
+      url: "/credential-types.html"
+    - title: Optionen zur Speicherung von Anmeldeinformationen
+      url: "/credential-storage-options.html"
+    - title: Anforderungen an die minimalen Berechtigungen
+      url: "/least-privilege-permissions.html"
+    - title: CloudWatch Überwachungsberechtigungen
+      url: "/cloudwatch-monitoring-permissions.html"
+  - title: Data Governance, Datenschutz und Lebenszyklus
+    entries:
+    - title: Datenverarbeitung und Datenresidenz
+      url: "/data-handling-residency.html"
+    - title: Verschlüsselung und Schlüsselverwaltung
+      url: "/encryption-key-management.html"
+    - title: Kontolöschung
+      url: "/account-deletion.html"
+  - title: Beobachtbarkeit (Protokolle, Metriken, Telemetrie)
+    entries:
+    - title: Überblick über die Beobachtbarkeit
+      url: "/observability-overview.html"
+    - title: Metriken und Telemetrie Referenz
+      url: "/metrics-telemetry.html"
+  - title: Sicherheitskontrollen für generative KI
+    entries:
+    - title: Übersicht der KI-Steuerungen
+      url: "/ai-controls-overview.html"
+    - title: Amazon Bedrock Opt-in für KI-Diagnose
+      url: "/amazon-bedrock-opt-in.html"
+    - title: Grenzen von KI-Tools
+      url: "/ai-tool-boundaries.html"
+    - title: KI-Modellparameter und Abrechnung
+      url: "/ai-model-parameters-billing.html"
+    - title: Ask Me AI Assistant
+      entries:
+      - title: Ask Me Sicherheitsarchitektur
+        url: "/ask-me-security-architecture.html"
+      - title: Ask Me Zugriffskontrolle
+        url: "/ask-me-access-control.html"
+      - title: Ask Me Ausführungsmodi
+        url: "/ask-me-execution-modes.html"
+      - title: Ask Me Datenschutz und Verfügbarkeit
+        url: "/ask-me-privacy-availability.html"
+  - title: ONTAP Operationen und Lambda Verbindung (Kunden VPC Komponente)
+    entries:
+    - title: Lambda Link Übersicht
+      url: "/lambda-link-overview.html"
+    - title: Lambda Link-Ports und -Aufrufe
+      url: "/lambda-link-ports-calls.html"
+    - title: Lambda Link IAM-Berechtigungen
+      url: "/lambda-link-iam-permissions.html"
+    - title: Lebenszyklus einer Lambda Verbindung
+      url: "/lambda-link-lifecycle.html"
+  - title: Wissen und Unterstützung
+    entries:
+    - title: Registrieren Sie sich für Support
+      url: "/register-support.html"
+    - title: Hilfe erhalten
+      url: "/get-help.html"
+  - title: Rechtliche Hinweise
+    url: "/legal-notices.html"
+product-family:
+  name: NetApp Workload Factory
+  repo: workload-family

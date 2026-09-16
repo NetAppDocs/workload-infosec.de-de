@@ -1,0 +1,58 @@
+---
+sidebar: sidebar 
+permalink: least-privilege-permissions.html 
+keywords: infosec, security, data handling, data retention, data collection, permissions, credentials, iam, assume role, least privilege, compliance, soc 2, govcloud, amazon bedrock, lambda, link, fsx for ontap, logging, audit, access control, onboarding, hardening 
+summary: NetApp Workload Factory nimmt Informationssicherheit und Datenschutzpraktiken ernst, wobei der Fokus auf Datenverarbeitungspraktiken und Zugriffsanforderungen liegt, mit Empfehlungen für Least-Privilege-Konfigurationen und mögliche Härtungsmaßnahmen. 
+---
+= Berechtigungsstufen mit minimalen Rechten für NetApp Workload Factory
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Sie können die IAM-Berechtigungen der Workload Factory jederzeit einschränken, um sie an das Prinzip der minimalen Berechtigungen anzupassen, zum Beispiel durch Beschränkung des Zugriffs auf bestimmte Ressourcen (ARNs) und Anwendung von IAM-Bedingungen, etwa Tags und CIDR-Bereiche.
+
+
+
+[[tiered-permission-model]]
+== Gestuftes Berechtigungsmodell
+
+Workload Factory verwendet ein gestaffeltes Berechtigungsmodell, das dem Prinzip der minimalen Rechtevergabe folgt. Die zu aktivierenden Berechtigungsstufen werden beim Hinzufügen von AWS-Anmeldeinformationen ausgewählt. Ein Start mit einer schreibgeschützten Erkennung ist möglich und kann bei Bedarf erweitert werden.
+
+Workload Factory gewährt alle Berechtigungen über eine IAM-Rolle in Ihrem AWS-Konto, die über STS mit einer externen ID übernommen wird.
+
+Workload Factory grenzt jeden API-Aufruf zusätzlich mit einer Inline-Sitzungsrichtlinie ein.
+
+In der Workload Factory Konsole unterstützt die KI-Chatfunktion _Ask Me_ dabei, Berechtigungen sicher zu verfeinern, indem Einschränkungsoptionen vorgeschlagen und eine aktualisierte Richtlinie zur Anwendung in AWS generiert werden.
+
+
+
+[[granting-permissions]]
+== Erteilung von Berechtigungen
+
+Beim Hinzufügen von AWS-Anmeldeinformationen zu Workload Factory kann ausgewählt werden, welche Berechtigungsstufen aktiviert werden sollen. Die Stufen können jederzeit aktiviert oder deaktiviert werden.
+
+Die Stufen sind kumulativ: Die Aktivierung einer höheren Stufe aktiviert automatisch alle niedrigeren Stufen.
+
+
+
+[[security-controls]]
+== Sicherheitskontrollen
+
+* Externe ID (Schutz vor confused deputy)
+* Sitzungsrichtlinien pro Vorgang (geringste Berechtigung pro Anfrage)
+* Tagbasierte Bedingungen (Sicherheitsgruppenänderungen, die auf von Workload Factory erstellte Ressourcen beschränkt sind)
+* Secret-ARN-Bereich (Zugriff auf Secrets Manager beschränkt auf  `FSxSecret*`)
+* Laufzeitberechtigungsprüfung (fehlende Aktion/Ressource für gezielte Behebung gemeldet)
+
+
+
+
+[[permissions-documentation]]
+== Berechtigungsdokumentation
+
+Die primäre Referenz für Workload Factory Berechtigungen ist die link:https://docs.netapp.com/us-en/workload-setup-admin/permissions-reference.html["Berechtigungsreferenz"^] in der Workload Factory Setup- und Administrationsdokumentation. In dieser Referenz finden sich Informationen zu den Auswirkungen des Entfernens von Berechtigungen aus den Storage IAM-Richtlinien.

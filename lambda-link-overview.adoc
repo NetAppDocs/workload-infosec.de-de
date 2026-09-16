@@ -1,0 +1,84 @@
+---
+sidebar: sidebar 
+permalink: lambda-link-overview.html 
+keywords: Lambda link overview, ONTAP-native operations, VPC deployment, security architecture, NetApp Console agent, CloudFormation, container image 
+summary: NetApp Workload Factory verwendet einen _link_, eine in Ihrer VPC bereitgestellte AWS Lambda-Funktion, um ONTAP-native Operationen innerhalb der Grenzen Ihres AWS-Kontos zu halten, wenn die Amazon FSx for NetApp ONTAP API diese Operationen nicht bereitstellt. 
+---
+= Informationen zur Lambda-Verbindung für NetApp Workload Factory
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Workload Factory verwendet einen Link, eine in Ihrer VPC bereitgestellte AWS Lambda-Funktion, um ONTAP-native Operationen innerhalb Ihres AWS-Kontos zu belassen, wenn die Amazon FSx for NetApp ONTAP API diese Operationen nicht bereitstellt. Der Link läuft in Ihren Subnetzen und Sicherheitsgruppen, sodass die Ausführungskomponente innerhalb Ihrer AWS-Umgebung bleibt. Workload Factory nutzt den Link nur für Operationen, die direkten ONTAP Zugriff erfordern, anstatt eine verfügbare AWS Service API zu verwenden. Die Architektur des Links wird mit dem Sicherheits- und Betriebsprofil des NetApp Console Agenten verglichen.
+
+
+
+[[link-security-architecture]]
+== Sicherheitsarchitektur für Verbindungen
+
+Ein Workload Factory Link erstellt eine Vertrauensbeziehung und eine indirekte Konnektivität zwischen einem Workload Factory Account und einem oder mehreren FSx for ONTAP File Systemen.
+
+Die folgende Tabelle bietet einen Überblick über die Lambda Link-Sicherheitsarchitektur. Diese Informationen geben Aufschluss darüber, wie die Lambda-Funktion in Ihrem AWS-Konto bereitgestellt und ausgeführt wird, einschließlich ihrer Netzwerkkonfiguration, Laufzeitumgebung und Betriebsgrenzen.
+
+[cols="2,3"]
+|===
+| Eigenschaft | Detail 
+
+
+| Compute | AWS Lambda (Container Image) 
+
+
+| Laufzeit | Node.js 22 
+
+
+| Bereitstellung | CloudFormation Stack in Ihrem AWS Account 
+
+
+| VPC Platzierung | Ihre Subnetze, Ihre Sicherheitsgruppen 
+
+
+| Zeitüberschreitung | 10 Sekunden pro Aufruf 
+
+
+| Aufruf | Synchron (RequestResponse) 
+
+
+| Pakettyp | Container-Image (aus NetApp ECR) 
+|===
+Das folgende Diagramm zeigt die Sicherheitsarchitektur der Lambda-Verbindung.
+
+image:infosec-link-diagram.png["Diagramm zur Veranschaulichung der Sicherheitsarchitektur der Lambda Verbindung."]
+
+
+
+[[lambda-link-versus-netapp-console-agent]]
+== Lambda link versus NetApp Console Agent
+
+Die Lambda-Verbindung und der NetApp Console Agent dienen unterschiedlichen Zwecken und haben unterschiedliche Auswirkungen auf Sicherheit und Betrieb.
+
+[cols="1,2,2"]
+|===
+| Dimension | Link (Lambda-basiert) | NetApp Console Agent (VM/Pods-basiert) 
+
+
+| Laufzeitmodell | Serverless (AWS Lambda), kundenseitig bereitgestellt | Vom Kunden bereitgestellte VMs/Container; führt NetApp Console Service Pods aus 
+
+
+| Primärer Umfang | Control plane ONTAP REST-Operationen (nur wenn AWS-APIs die Operation nicht unterstützen) | Orchestrierung plus Unterstützung für Datendienste 
+
+
+| Unterstützung von Datendiensten | Bietet keine Datendienste an | Kann Datendienste hosten (führt NetApp Console Service Pods aus) 
+
+
+| Betriebsaufwand | Keine ständig laufende VM | VM Lifecycle Management und Upgrades 
+|===
+
+
+[[related-information]]
+== Verwandte Informationen
+
+Die vollständige Karte der systemübergreifenden Verbindungen ist unter link:connectivity-trust-paths.html["Konnektivitäts- und Vertrauenspfade für NetApp Workload Factory"] zu finden.

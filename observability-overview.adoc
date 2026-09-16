@@ -1,0 +1,49 @@
+---
+sidebar: sidebar 
+permalink: observability-overview.html 
+keywords: observability, telemetry, Tracker, audit logging, OpenTelemetry, AI usage metering, AWS Timestream, operational records, monitoring 
+summary: Observability-Signale unterstützen die Betriebsüberwachung, Fehlerbehebung und Untersuchungen. In NetApp Workload Factory umfasst Observability Metriken, Telemetriedaten und Betriebsprotokolle, die Einblick in das Serviceverhalten, die KI-Nutzung und die über Workload Factory durchgeführten Aktionen ermöglichen. 
+---
+= Informationen zur Observability in NetApp Workload Factory
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Observability-Signale unterstützen die Betriebsüberwachung, Fehlerbehebung und Untersuchungen. In NetApp Workload Factory umfasst Observability Metriken, Telemetriedaten und Betriebsprotokolle, die Einblick in das Serviceverhalten, die KI-Nutzung und die über Workload Factory durchgeführten Aktionen bieten. Telemetriedaten und Betriebsprotokolle unterstützen die interne Überwachung und die Transparenz bei Kundenaudits, und Tracker ermöglicht die Überprüfung von Fortschritt, Status und Details der unterstützten Vorgänge.
+
+
+
+[[telemetry-and-operational-records]]
+== Telemetrie und Betriebsaufzeichnungen
+
+Workload Factory verwendet die folgenden Telemetrie- und Betriebsdatensatztypen:
+
+* OpenTelemetry-Traces, die über OTLP HTTP an SigNoz (interne Observability) exportiert werden
+* KI-Nutzungsmetriken (Token-Anzahl, Modellkosten) in AWS Timestream gespeichert
+* NetApp Console Audit-Protokolle (Aktionsname, Status, Anfrage-/Antwort-Metadaten, Zeitstempel)
+
+
+
+
+[[audit-logging-in-workload-factory]]
+== Audit Protokollierung in Workload Factory
+
+Workload Factory bietet Tracker, eine Überwachungsfunktion, mit der überwacht werden kann, welche Vorgänge laufen und wann. Mit Tracker lassen sich der Fortschritt und Status von FSx for ONTAP, Anmeldeinformationen und Verbindungsvorgängen nachverfolgen, Details zu Vorgangsaufgaben und Unteraufgaben einsehen sowie etwaige Probleme oder Fehler diagnostizieren.
+
+In Tracker stehen mehrere Aktionen zur Verfügung. Aufträge können nach Zeitraum (letzte 24 Stunden, 7 Tage, 14 Tage oder 30 Tage), Arbeitslast, Status und Benutzer gefiltert, mit der Suchfunktion gefunden und die Auftragstabelle als CSV-Datei heruntergeladen werden.
+
+* link:https://docs.netapp.com/us-en/workload-fsx-ontap/monitor-operations.html["Vorgänge mit Tracker in Workload Factory überwachen"^]
+
+
+
+
+[[related-information]]
+== Verwandte Informationen
+
+* link:metrics-telemetry.html["Metriken und Telemetrie für NetApp Workload Factory"]
+

@@ -1,0 +1,40 @@
+---
+sidebar: sidebar 
+permalink: ai-tool-boundaries.html 
+keywords: AI tool boundaries, read-only diagnostics, AWS CLI, ONTAP CLI, Amazon Bedrock, data retention, model training boundaries, mutating commands, tool safety controls 
+summary: NetApp Workload Factory setzt strenge Grenzen dafür, wie seine KI-Funktionen mit Ihren AWS- und ONTAP Umgebungen interagieren, sodass der KI-gestützten Diagnose vertraut werden kann, ohne unbeabsichtigte Änderungen zu riskieren. 
+---
+= KI-Tool-Grenzen für NetApp Workload Factory
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Workload Factory legt strenge Grenzen dafür fest, wie seine KI-Funktionen mit Ihren AWS- und ONTAP Umgebungen interagieren, sodass KI-gestützte Diagnose genutzt werden kann, ohne unbeabsichtigte Änderungen zu riskieren. Amazon Bedrock verwendet schreibgeschützte AWS CLI- und ONTAP CLI-Diagnosetools, die verändernde Befehle blockieren und die Ausgabe hinsichtlich Größe und Ausführung begrenzen, und alle verwendeten Daten sind nur vorübergehend und werden weder von NetApp Workload Factory noch von AWS gespeichert.
+
+
+
+[[tool-safety-controls]]
+== Werkzeugsicherheitskontrollen
+
+[cols="2,3,4"]
+|===
+| Werkzeug | Fähigkeit | Sicherheitskontrollen 
+
+
+| AWS CLI (schreibgeschützt) | Schreibgeschützte AWS CLI-Befehle ausführen (describe, list, get) | Blockiert alle verändernden Verben (Erstellen, Löschen, Ändern, Aktualisieren, Einfügen, Entfernen). Maximal 10 Befehle pro Schritt. Ausgabe auf 20 KB gekürzt. 
+
+
+| ONTAP CLI (schreibgeschützt) | Schreibgeschützte ONTAP CLI-Befehle können über SSH ausgeführt werden. | Blockiert alle verändernden Verben (löschen, zerstören, erstellen, modifizieren, verschieben). Ausgabe gekürzt. 
+|===
+Der Agent kann Ressourcen weder verändern, erstellen noch löschen. Er kann sie lediglich beobachten und diagnostizieren.
+
+
+
+[[data-retention-and-model-training-boundaries]]
+== Grenzen der Datenspeicherung und des Modelltrainings
+
+Gemäß den AWS-Richtlinien speichert oder verwendet Amazon Bedrock Ihre Eingaben und Ausgaben nicht zum Trainieren oder Verbessern von Basismodellen. Für bedarfsgesteuerte Inferenz (verwendet von Workload Factory) verarbeitet AWS Ihre Daten nur vorübergehend und speichert sie nach der Rückgabe der Antwort nicht.

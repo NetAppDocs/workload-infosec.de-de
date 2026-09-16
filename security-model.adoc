@@ -1,0 +1,48 @@
+---
+sidebar: sidebar 
+permalink: security-model.html 
+keywords: security model, shared responsibility, IAM assume-role, STS credentials, ONTAP-native operations, VPC execution components, observability, data handling 
+summary: NetApp Workload Factory ist eine SaaS-Steuerungsebene, die bei der Verwaltung und Optimierung von Workloads unterstützt, die auf Amazon FSx for NetApp ONTAP in Ihrer AWS-Umgebung ausgeführt werden. 
+---
+= Informationen zum Sicherheitsmodell für NetApp Workload Factory
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Workload Factory ist eine SaaS-Steuerungsebene, die bei der Verwaltung und Optimierung von Workloads unterstützt, die auf Amazon FSx for NetApp ONTAP in Ihrer AWS-Umgebung ausgeführt werden. Die Sicherheitsergebnisse hängen von der gemeinsamen Verantwortung zwischen NetApp, AWS und Ihrem Unternehmen ab.
+
+
+
+[[high-level-security-model]]
+== Sicherheitsmodell auf hoher Ebene
+
+* Workload Factory verwendet ein IAM-Rollenübernahmemodell, um temporäre AWS STS-Anmeldeinformationen zu erhalten, um AWS-APIs in Ihrem Konto aufzurufen.
+* Einige Workflows erfordern ONTAP-native Operationen, die nicht über AWS-APIs bereitgestellt werden. Diese Operationen können innerhalb Ihrer VPC mithilfe von kundenseitig bereitgestellten Ausführungskomponenten (zum Beispiel Lambda link) ausgeführt werden.
+* Beobachtbarkeitssignale (Metriken, Telemetriedaten und Betriebsaufzeichnungen) unterstützen die Betriebsüberwachung und Untersuchungen.
+
+
+
+
+[[key-review-questions]]
+== Wichtige Prüfungsfragen
+
+* Welche Zugriffsrechte benötigt Workload Factory für Ihr AWS-Konto (Rollenvertrauensstellung + Berechtigungen)?
+* Welche Ausführungspfade gelten für Ihre geplanten Workflows (nur AWS API oder ONTAP native Operationen über eine VPC-Komponente)?
+* Welche Datenkategorien werden verarbeitet (Konfiguration/Metadaten, Betriebsprotokolle/Ereignisse, Telemetrie) und wo werden sie gespeichert?
+* Welche Überwachungssignale gibt es und welche Aufbewahrungseigenschaften haben sie?
+
+
+
+
+[[whats-next]]
+== Was kommt als Nächstes
+
+* link:shared-responsibility-boundaries.html["Gemeinsame Verantwortungsgrenzen für NetApp Workload Factory"]
+* link:connectivity-trust-paths.html["Konnektivitäts- und Vertrauenspfade für NetApp Workload Factory"]
+* link:least-privilege-permissions.html["Berechtigungsstufen mit minimalen Rechten für NetApp Workload Factory"]
+
