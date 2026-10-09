@@ -500,7 +500,6 @@
   <block id="ac252743de820aac9183d9f76d4bed67" category="section-title">NetApp-Konto</block>
   <block id="fa6063b1c2f2305250c0e4398ff9f643" category="list-text">FSx Konfigurationen, Lastverteilungspläne, ARP Konfigurationen und KI-Nutzungslimits</block>
   <block id="bf287b813cd334fda1fc42e415bf3dc7" category="list-text">Temporäre AWS STS-Anmeldeinformationen (in Redis zwischengespeichert), Antwortcaches, Sperren und Bereitstellungsstatus</block>
-  <block id="f61c0a27e4ead4113f37e307fceeac09" category="list-text">CloudFormation/Terraform-Vorlagen, WAD-Konfigurationsdeskriptoren und komprimierte Berichte</block>
   <block id="9f80825b2d67b8ccab25b67e670760f5" category="list-text">KI-Nutzungsmessung und Leistungskennzahlen des Collectors</block>
   <block id="919e790bde6c7da375d06d2d8a044fef" category="list-text">EDA aggregierte Metriken</block>
   <block id="92d894d5716ae374c87da601cbacccdb" category="list-text">Aktionsprotokolle</block>
@@ -1215,4 +1214,5 @@
   <block id="4d9cde297d1c003eba9c5b3021d6839e" category="sidebar">ONTAP Operationen und Lambda Verbindung (Kunden VPC Komponente)</block>
   <block id="a3a6979c264d714e00c70c8cf88cc14b" category="sidebar">Lebenszyklus einer Lambda Verbindung</block>
   <block id="30d965eef5ba25c6b9998ae38270b43e" category="sidebar">Rechtliche Hinweise</block>
+  <block id="e48f7b50b793847bd7a92cb2216e1751" category="list-text">CloudFormation/Terraform Vorlagen, gut strukturierte Konfigurationsdeskriptoren und komprimierte Berichte</block>
 </blocks>

@@ -64,7 +64,7 @@ Workload Factory speichert folgende Daten:
 
 * FSx Konfigurationen, Lastverteilungspläne, ARP Konfigurationen und KI-Nutzungslimits
 * Temporäre AWS STS-Anmeldeinformationen (in Redis zwischengespeichert), Antwortcaches, Sperren und Bereitstellungsstatus
-* CloudFormation/Terraform-Vorlagen, WAD-Konfigurationsdeskriptoren und komprimierte Berichte
+* CloudFormation/Terraform Vorlagen, gut strukturierte Konfigurationsdeskriptoren und komprimierte Berichte
 * KI-Nutzungsmessung und Leistungskennzahlen des Collectors
 * EDA aggregierte Metriken
 * Aktionsprotokolle
