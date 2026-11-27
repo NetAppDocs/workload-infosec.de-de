@@ -713,7 +713,6 @@
   <block id="c7f5c1a75acc58c6f004efc0ce1eba09" category="list-text">*Anhang (optional)*: Bis zu fünf Anhänge können einzeln hochgeladen werden.</block>
   <block id="bfa80e7aaad6da353b431bff3a0e12d6" category="paragraph">Anhänge sind auf 25 MB pro Datei beschränkt. Die folgenden Dateierweiterungen werden unterstützt: txt, log, pdf, jpg/jpeg, rtf, doc/docx, xls/xlsx und csv.</block>
   <block id="baaf0e61add7d12cf8d12e023d5aef18" category="inline-image-macro">Ein Screenshot des Formulars „Fall erstellen“, mit dem Sie einen Fall beim NetApp Support erstellen können.</block>
-  <block id="b0c6c3ee60a29925d3f09cd609b79483" category="paragraph"><block ref="b0c6c3ee60a29925d3f09cd609b79483" category="inline-image-macro-rx" type="image"></block></block>
   <block id="bd965e38a0c9cf27aa1bde099308e23f" category="paragraph-title">Nachdem Sie fertig sind</block>
   <block id="18f487556417bb6d9721a7005ae097c9" category="paragraph">Es erscheint ein Pop-up mit Ihrer Support-Fallnummer. Ein NetApp Support-Spezialist prüft Ihren Fall und meldet sich in Kürze bei Ihnen.</block>
   <block id="0ff9b4b8684b9e03c9c1e1320935eae3" category="paragraph">Für eine Historie Ihrer Supportfälle kann *Einstellungen &gt; Zeitleiste* ausgewählt und nach Aktionen mit dem Namen „Supportfall erstellen“ gesucht werden. Eine Schaltfläche ganz rechts ermöglicht das Erweitern der Aktion, um Details anzuzeigen.</block>
@@ -741,21 +740,15 @@
   <block id="1d39d3ab518e1e3f16cbafb2a56e1fd9" category="list-text">Unter *Fälle der Organisation* auf *Anzeigen* auswählen, um alle mit Ihrem Unternehmen verknüpften Fälle anzuzeigen.</block>
   <block id="059e856250b59be3069246887b74a23c" category="list-text">Der Datumsbereich kann geändert werden, indem entweder ein genauer Datumsbereich oder ein anderer Zeitraum ausgewählt wird.</block>
   <block id="dfb3764bce2548df4e06357403f9c7d0" category="inline-image-macro">Ein Screenshot der Option oberhalb der Tabelle auf der Fallverwaltungsseite, die es ermöglicht, einen genauen Datumsbereich oder die letzten 7 Tage, 30 Tage oder 3 Monate auszuwählen.</block>
-  <block id="4f7062c5c309a833cf46e4a1a5a5d366" category="paragraph"><block ref="4f7062c5c309a833cf46e4a1a5a5d366" category="inline-image-macro-rx" type="image"></block></block>
   <block id="a1bb576be9e5a356290f231efb51b3f5" category="list-text">Der Inhalt der Spalten filtern.</block>
   <block id="3753f10a59e21f58b30e3e67d416453e" category="inline-image-macro">Ein Screenshot der Filteroption in der Spalte „Status“, mit der Fälle herausgefiltert werden können, die einem bestimmten Status wie „Aktiv“ oder „Geschlossen“ entsprechen.</block>
-  <block id="8f624dee500d9670a27c4404084a7a62" category="paragraph"><block ref="8f624dee500d9670a27c4404084a7a62" category="inline-image-macro-rx" type="image"></block></block>
   <block id="1c6ea5ef583389e18e7d7bda70beaa71" category="inline-image-macro">Das Plus-Symbol, das in der Tabelle erscheint</block>
-  <block id="002f1c0a8cf4a68b888010ddef3a7f7e" category="list-text">Ändern Sie die in der Tabelle angezeigten Spalten, indem Sie <block ref="e55ec8dc42ae68d9326c51261c8a5f4f" category="inline-image-macro-rx" type="image"></block> auswählen und dann die Spalten wählen, die Sie anzeigen möchten.</block>
   <block id="370b44009f1b82d0b6b178bb80cc62fa" category="inline-image-macro">Ein Screenshot, der die Spalten zeigt, die in der Tabelle angezeigt werden können.</block>
-  <block id="72c5c65442a2c44e7f2546b8b4c957df" category="paragraph"><block ref="72c5c65442a2c44e7f2546b8b4c957df" category="inline-image-macro-rx" type="image"></block></block>
   <block id="ad0ae9ea1f2e8d973a9a0f6bb169f494" category="inline-image-macro">Ein Symbol mit drei Punkten, das in der letzten Spalte der Tabelle erscheint</block>
-  <block id="000a1376035909240f559b8ab724030c" category="list-text">Verwalten Sie einen bestehenden Fall, indem Sie <block ref="54181d1b918b28e5f92545f8b3b4a30c" category="inline-image-macro-rx" type="image"></block>eine der verfügbaren Optionen auswählen:</block>
   <block id="6d9dd74e7709ef802d299966f7898f6b" category="list-text">*Fall ansehen*: Vollständige Details zu einem bestimmten Fall anzeigen.</block>
   <block id="8e6b52a532a4fbbfc98dca3ebfa5f1e6" category="list-text">*Fallnotizen aktualisieren*: Zusätzliche Details zu Ihrem Problem können angegeben oder *Dateien hochladen* ausgewählt werden, um bis zu fünf Dateien anzuhängen.</block>
   <block id="bb6d5d351525342dd6b3cf4d15b6f298" category="list-text">*Fall schließen*: Geben Sie Einzelheiten dazu an, warum Sie den Fall schließen, und wählen Sie *Fall schließen* aus.</block>
   <block id="e93217b2f709a398ce3c0fb753beb05f" category="inline-image-macro">Ein Screenshot, der die Aktionen zeigt, die nach Auswahl des Menüs in der letzten Spalte der Tabelle möglich sind.</block>
-  <block id="6f7cf78e14aa346236a87d9541221fb2" category="paragraph"><block ref="6f7cf78e14aa346236a87d9541221fb2" category="inline-image-macro-rx" type="image"></block></block>
   <block id="697e181c992fd61808824540e4ba16b1" category="summary">NetApp Workload Factory verwendet Lambda-Link-Berechtigungsgrenzen, um den für die Lambda-Ausführung und den Workload Factory-Aufruf erforderlichen IAM-Zugriff zu definieren. Diese Berechtigungen sind optional, aber für ONTAP native Vorgänge erforderlich.</block>
   <block id="d7bd95cad1bccdf0a47d579915962720" category="doc">Lambda Link IAM-Berechtigungen für NetApp Workload Factory</block>
   <block id="e385699fc5ad8aa115f586c834926c7c" category="paragraph">NetApp Workload Factory verwendet Lambda link permission boundaries, um den für die Lambda-Ausführung und den Workload Factory-Aufruf erforderlichen IAM-Zugriff zu definieren. Diese Berechtigungen sind optional, aber für ONTAP native Operationen erforderlich. Bei der Konfiguration der Secrets Manager-Unterstützung ruft der Link ONTAP-Anmeldeinformationen zur Laufzeit direkt aus Ihrem AWS Secrets Manager ab, und das Passwort wird ausschließlich innerhalb Ihrer VPC übertragen, vom Secrets Manager zur Lambda-Funktion und anschließend zum ONTAP Endpoint.</block>
@@ -1116,7 +1109,6 @@
   <block id="cfc5506589d5a4d055e721267d5f0732" category="list-text">Zur Bestätigung, dass der Registrierungsvorgang erfolgreich war, das Hilfesymbol auswählen und anschließend *Support* wählen.</block>
   <block id="8add4eb0d3f6ce61d374f3df3ee4eadf" category="paragraph">Auf der Seite *Ressourcen* sollte angezeigt werden, dass Ihr Konto für den Support registriert ist.</block>
   <block id="10c56875db7a47f791d653e5d5bff0e9" category="inline-image-macro">Ein Screenshot, der eine Kontoseriennummer, ein grünes Kontrollkästchen und den Text Registriert für Support zeigt.</block>
-  <block id="fa7897454f637026faa3e00ccbfec239" category="paragraph"><block ref="fa7897454f637026faa3e00ccbfec239" category="inline-image-macro-rx" type="image"></block></block>
   <block id="9094354ffd09e4644caa0010edc66d24" category="paragraph">Beachten Sie, dass andere NetApp Console-Benutzer diesen Support-Registrierungsstatus nicht sehen, wenn sie kein NetApp Support Site-Konto mit ihrem NetApp Console-Login verknüpft haben. Das bedeutet jedoch nicht, dass Ihr NetApp Konto nicht für den Support registriert ist. Solange mindestens ein Benutzer im Konto diese Schritte durchgeführt hat, ist Ihr Konto registriert.</block>
   <block id="1ff5aefce774ec72a211f2b3bb10b950" category="section-title">Bestandskunde, aber kein NSS-Konto</block>
   <block id="a8f62b208e5177a219f0b0d4ce88e0a9" category="paragraph">Wenn Sie bereits NetApp Kunde sind und über bestehende Lizenzen und Seriennummern, aber _kein_ NSS-Konto verfügen, ist die Erstellung eines NSS-Kontos erforderlich, das mit Ihrem NetApp Console Login verknüpft wird.</block>
@@ -1129,7 +1121,6 @@
   <block id="c20c107d0d4eef6351660f3590324232" category="paragraph">Wenn Sie ganz neu bei NetApp sind und kein NSS-Konto haben, führen Sie die folgenden Schritte aus.</block>
   <block id="f5d7029ed18f998c0a9d780b2554e538" category="list-text">Die Konto-ID-Seriennummer befindet sich auf der Seite „Supportressourcen“.</block>
   <block id="b50f0a46135bcb7083b1f2f82032fc26" category="inline-image-macro">Ein Screenshot des Hilfemenüs, in dem Support die erste aufgeführte Option ist</block>
-  <block id="55adf589d087b17fca134b34f65498ed" category="paragraph"><block ref="55adf589d087b17fca134b34f65498ed" category="inline-image-macro-rx" type="image"></block></block>
   <block id="dd50e314c18933734174c1156dd9237f" category="inline-link">NetApp's Support-Registrierungsseite</block>
   <block id="78f94e749b89d69dcbf3baff21ccb958" category="list-text">Navigieren Sie zu <block ref="e1c4be66250fd76d5c52bfe2cb7daee2" category="inline-link-rx"></block> und wählen Sie *Ich bin kein registrierter NetApp Customer* aus.</block>
   <block id="d4f633ef130727b2776fa7f45024ca7d" category="list-text">Füllen Sie die Pflichtfelder (die mit roten Sternchen) aus.</block>
@@ -1215,4 +1206,13 @@
   <block id="a3a6979c264d714e00c70c8cf88cc14b" category="sidebar">Lebenszyklus einer Lambda Verbindung</block>
   <block id="30d965eef5ba25c6b9998ae38270b43e" category="sidebar">Rechtliche Hinweise</block>
   <block id="e48f7b50b793847bd7a92cb2216e1751" category="list-text">CloudFormation/Terraform Vorlagen, gut strukturierte Konfigurationsdeskriptoren und komprimierte Berichte</block>
+  <block id="6a01d74a3f012349cadafc7f0c97c86d" category="paragraph"><block ref="6a01d74a3f012349cadafc7f0c97c86d" category="inline-image-macro-rx" type="image"></block></block>
+  <block id="6ad4ae3a62c11eaba515c9696b34ded0" category="paragraph"><block ref="6ad4ae3a62c11eaba515c9696b34ded0" category="inline-image-macro-rx" type="image"></block></block>
+  <block id="2ac657f93a04d54466e8963848cea900" category="paragraph"><block ref="2ac657f93a04d54466e8963848cea900" category="inline-image-macro-rx" type="image"></block></block>
+  <block id="e461a14ef18284f75a2b6063d614da64" category="list-text">Ändern Sie die in der Tabelle angezeigten Spalten, indem Sie <block ref="561341289de713dd5ea2cd49d1743cab" category="inline-image-macro-rx" type="image"></block> auswählen und dann die Spalten wählen, die Sie anzeigen möchten.</block>
+  <block id="120d129dd0543570cd3b7bea4c5da65b" category="paragraph"><block ref="120d129dd0543570cd3b7bea4c5da65b" category="inline-image-macro-rx" type="image"></block></block>
+  <block id="cb70a108f4a6413201209cb4b6024938" category="list-text">Verwalten Sie einen bestehenden Fall, indem Sie <block ref="babe7781192bcd33c63a8532a0937e8b" category="inline-image-macro-rx" type="image"></block>eine der verfügbaren Optionen auswählen:</block>
+  <block id="6278374dd69ba277d86d94a2ccc3a54a" category="paragraph"><block ref="6278374dd69ba277d86d94a2ccc3a54a" category="inline-image-macro-rx" type="image"></block></block>
+  <block id="3c460367238bec35c329060785031e2f" category="paragraph"><block ref="3c460367238bec35c329060785031e2f" category="inline-image-macro-rx" type="image"></block></block>
+  <block id="9c0825883c050c64e9b59af470120939" category="paragraph"><block ref="9c0825883c050c64e9b59af470120939" category="inline-image-macro-rx" type="image"></block></block>
 </blocks>
